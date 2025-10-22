@@ -1,0 +1,70 @@
+kind: llm
+spec:
+  name: llm-1
+  type: litellm
+  config:
+    model_name: openai/gpt-4o
+
+---
+kind: agent
+spec:
+  name: ReAct-agent
+  type: react
+  config:
+    llm: llm-1
+    instruction: You are an agent for healthcare tasks, including staff assignment, shift management, timesheets, payroll, and patient visits.
+    max_iterations: 20
+    summarize_tool_response: false
+
+---
+kind: benchmark
+spec:
+  description: Full benchmark for healthcare domain tasks using FastAPI backend.
+  agent: ReAct-agent
+  tasks:
+    - name: assign_staff_to_request
+      input:
+        request_id: 101
+      expected_output:
+        status: "assigned"
+
+    - name: start_shift
+      input:
+        staff_id: 12
+        lat: 43.6532
+        lon: -79.3832
+      expected_output:
+        status: "shift_started"
+
+    - name: end_shift
+      input:
+        staff_id: 12
+      expected_output:
+        status: "shift_ended"
+
+    - name: manage_timesheet
+      input:
+        staff_id: 12
+      expected_output:
+        status: "timesheet_submitted"
+
+    - name: process_payroll
+      input: {}
+      expected_output:
+        status: "payroll_processed"
+
+    - name: verify_compliance
+      input: {}
+      expected_output:
+        status: "compliance_verified"
+
+    - name: today_visits
+      input: {}
+      expected_output:
+        status: "visit_listed"
+
+    - name: complete_visit
+      input:
+        visit_id: 2001
+      expected_output:
+        status: "visit_completed"

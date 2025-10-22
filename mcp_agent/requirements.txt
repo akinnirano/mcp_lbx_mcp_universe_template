@@ -1,0 +1,3 @@
+alignerr-mcp
+PyYAML
+requests

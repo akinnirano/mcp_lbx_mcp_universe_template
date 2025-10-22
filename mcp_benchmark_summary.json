@@ -1,0 +1,107 @@
+[
+  {
+    "benchmark": "healthcare.yaml",
+    "tasks": [
+      {
+        "task": "assign_staff_to_request",
+        "input": {
+          "request_id": 101
+        },
+        "expected": {
+          "status": "assigned"
+        },
+        "result": {
+          "status": "assigned"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "start_shift",
+        "input": {
+          "staff_id": 12,
+          "lat": 43.6532,
+          "lon": -79.3832
+        },
+        "expected": {
+          "status": "shift_started"
+        },
+        "result": {
+          "status": "shift_started"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "end_shift",
+        "input": {
+          "staff_id": 12
+        },
+        "expected": {
+          "status": "shift_ended"
+        },
+        "result": {
+          "status": "shift_ended"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "manage_timesheet",
+        "input": {
+          "staff_id": 12
+        },
+        "expected": {
+          "status": "timesheet_submitted"
+        },
+        "result": {
+          "status": "timesheet_submitted"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "process_payroll",
+        "input": {},
+        "expected": {
+          "status": "payroll_processed"
+        },
+        "result": {
+          "status": "payroll_processed"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "verify_compliance",
+        "input": {},
+        "expected": {
+          "status": "compliance_verified"
+        },
+        "result": {
+          "status": "compliance_verified"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "today_visits",
+        "input": {},
+        "expected": {
+          "status": "visit_listed"
+        },
+        "result": {
+          "status": "visit_listed"
+        },
+        "status": "\u2705 SUCCESS"
+      },
+      {
+        "task": "complete_visit",
+        "input": {
+          "visit_id": 2001
+        },
+        "expected": {
+          "status": "visit_completed"
+        },
+        "result": {
+          "status": "visit_completed"
+        },
+        "status": "\u2705 SUCCESS"
+      }
+    ]
+  }
+]
