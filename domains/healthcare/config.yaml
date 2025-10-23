@@ -1,19 +1,50 @@
-name: healthcare
-description: Healthcare domain with staff assignment, shift, timesheet, and patient visit management.
-tasks:
-  - name: assign_staff_to_request
-    handler: handlers.assign_staff.assign_staff_to_request
-  - name: start_shift
-    handler: handlers.start_shift.start_shift
-  - name: end_shift
-    handler: handlers.start_shift.end_shift
-  - name: manage_timesheet
-    handler: handlers.manage_timesheet.submit_timesheet
-  - name: process_payroll
-    handler: handlers.manage_timesheet.process_payroll
-  - name: verify_compliance
-    handler: handlers.verify_compliance.verify_compliance
-  - name: today_visits
-    handler: handlers.today_visits.list_today_visits
-  - name: complete_visit
-    handler: handlers.today_visits.complete_visit
+# -------------------------
+# Config for Healthcare MCP
+# -------------------------
+
+# LLM
+---
+kind: llm
+spec:
+  name: llm-1
+  type: litellm
+  config:
+    model_name: openai/gpt-4o
+
+# Agent
+---
+kind: agent
+spec:
+  name: ReAct-agent
+  type: react
+  config:
+    llm: llm-1
+    instruction: You are an agent for healthcare tasks.
+    max_iterations: 20
+    summarize_tool_response: false
+
+# Benchmark
+---
+kind: benchmark
+spec:
+  description: Test agent for healthcare tasks.
+  agent: ReAct-agent
+  tasks:
+    - tasks/assign_staff_to_request.json
+    - tasks/complete_visit.json
+    - tasks/end_shift.json
+    - tasks/manage_timesheet.json
+    - tasks/process_payroll.json
+    - tasks/start_shift.json
+    - tasks/today_visit.json
+    - tasks/verify_compliance.json
+
+
+
+# Domains
+domains:
+  healthcare:
+    kind: domain
+    description: Healthcare domain for testing MCP tasks
+    tasks_path: domains/healthcare/tasks
+    evaluators_module: domains.healthcare.evaluators.functions

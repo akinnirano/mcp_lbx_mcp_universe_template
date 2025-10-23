@@ -1,0 +1,30 @@
+{
+    "category": "operations",
+    "kind": "task",
+    "question": "List today's visits",
+
+    "input": {},
+    "output_format": {
+        "answer": "[visit_listed]"
+    },
+    "use_specified_server": true,
+    "mcp_servers": [
+   {
+  "name": "healthcare_server",
+  "description": "MCP server for the healthcare domain",
+  "kind": "server",
+  "entry": "server/healthcare_server/healthcare_server/main.py",
+  "type": "python"
+}
+
+    ],
+    "evaluators": [
+        {
+            "func": "raw",
+            "op": "healthcare.exact_match",
+            "op_args": {
+                "expected": {"status": "visit_listed"}
+            }
+        }
+    ]
+}

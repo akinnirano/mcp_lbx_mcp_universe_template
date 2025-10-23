@@ -1,0 +1,6 @@
+servers:
+  healthcare:
+    domain: healthcare
+    description: Healthcare MCP Server
+    entrypoint: mcp_agent.main:app
+    tasks_path: healthcare/tasks

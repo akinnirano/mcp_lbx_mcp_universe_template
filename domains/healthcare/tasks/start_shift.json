@@ -1,0 +1,34 @@
+{
+    "category": "operations",
+    "kind": "task",
+    "question": "Start shift for staff 12 at lat 43.65107 and long -79.3832.",
+
+    "input_format": {
+        "staff_id": 12,
+        "lat": 43.65107,
+        "lon": -79.3832
+    },
+    "output_format": {
+        "answer": "[shift_started]"
+    },
+    "use_specified_server": true,
+    "mcp_servers": [
+   {
+  "name": "healthcare_server",
+  "description": "MCP server for the healthcare domain",
+  "kind": "server",
+  "entry": "server/healthcare_server/healthcare_server/main.py",
+  "type": "python"
+}
+
+    ],
+    "evaluators": [
+        {
+            "func": "raw",
+            "op": "healthcare.exact_match",
+            "op_args": {
+                "expected":{"status":"shift_started"}
+            }
+        }
+    ]
+}

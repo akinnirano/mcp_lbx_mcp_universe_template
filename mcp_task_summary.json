@@ -1,0 +1,42 @@
+[
+  {
+    "task": "Process payroll for staff",
+    "error": "No tool found matching question: Process payroll for staff",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "Assign a staff to request 101 with priority high and due date 2025-11-11.",
+    "error": "No tool found matching question: Assign a staff to request 101 with priority high and due date 2025-11-11.",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "Start shift for staff 12 at lat 43.65107 and long -79.3832.",
+    "error": "No tool found matching question: Start shift for staff 12 at lat 43.65107 and long -79.3832.",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "Assign a staff to request 101 with priority high and due date 2025-11-11.",
+    "error": "No tool found matching question: Assign a staff to request 101 with priority high and due date 2025-11-11.",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "List today's visits",
+    "error": "No tool found matching question: List today's visits",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "Start shift for staff 12 at lat 43.65107 and long -79.3832.",
+    "error": "No tool found matching question: Start shift for staff 12 at lat 43.65107 and long -79.3832.",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "Manage timesheet for staff 12",
+    "error": "No tool found matching question: Manage timesheet for staff 12",
+    "status": "\u274c ERROR"
+  },
+  {
+    "task": "Complete visit with visit ID 2001",
+    "error": "No tool found matching question: Complete visit with visit ID 2001",
+    "status": "\u274c ERROR"
+  }
+]

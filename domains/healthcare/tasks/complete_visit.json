@@ -1,0 +1,32 @@
+{
+    "category": "operations",
+    "kind": "task",
+    "question": "Complete visit with visit ID 2001",
+    "input_format": {
+        
+        "visit_id": 2001
+    },
+    "output_format": {
+        "answer": "[visit_completed]"
+    },
+    "use_specified_server": true,
+    "mcp_servers": [
+   {
+  "name": "healthcare_server",
+  "description": "MCP server for the healthcare domain",
+  "kind": "server",
+  "entry": "server/healthcare_server/healthcare_server/main.py",
+  "type": "python"
+}
+
+    ],
+    "evaluators": [
+        {
+            "func": "raw",
+            "op": "healthcare.exact_match",
+            "op_args": {
+                "expected": {"status": "visit_completed"}
+            }
+        }
+    ]
+}
