@@ -14,7 +14,7 @@
     "use_specified_server": true,
     "mcp_servers": [
    {
-  "name": "healthcare_server",
+  "name": "healthcare-server",
   "description": "MCP server for the healthcare domain",
   "kind": "server",
   "entry": "server/healthcare_server/healthcare_server/main.py",
@@ -25,10 +25,8 @@
     "evaluators": [
         {
             "func": "raw",
-            "op": "healthcare.exact_match",
-            "op_args": {
-                "expected":{"status":"shift_started"}
-            }
+            "op": "=",
+            "value": {"status": "shift_started"}
         }
     ]
 }
